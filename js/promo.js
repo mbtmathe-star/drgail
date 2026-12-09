@@ -1,5 +1,5 @@
 /* 2027 promotion pop-up: appears shortly after the homepage loads, blurs the
-   page behind it and rotates through one banner per promotion. */
+   page behind it and slides through one banner per promotion on its own. */
 (() => {
   const SHOW_AFTER_MS = 2500;   // delay before the banners appear
   const SLIDE_EVERY_MS = 3000;  // time each banner stays before sliding on
@@ -11,77 +11,69 @@
 
   const slides = [
     {
-      theme: 'overview',
       image: 'assets/banner-2027-programmes.jpg',
       alt: 'Dr Gail Motlhaudi-Banda',
-      kicker: 'Now Enrolling · 2027',
+      eyebrow: 'GGM Coaching · Unleash Your Greatness',
       title: '2027 GGM Coaching',
       script: 'Programmes',
       tagline: 'Turn Your Purpose into Income!',
-      body: `<ul class="promo-mini-prices">
-          <li><b>R650</b><span>Exclusive Mentorship<small>per month · weekly group</small></span></li>
-          <li><b>R1400</b><span>Premium Programme<small>per month · one-on-one</small></span></li>
-          <li><b>R3000</b><span>Speakerpreneur<small>for 3 months · weekly</small></span></li>
-          <li><b>R500</b><span>Blitz Session<small>1 hour · once-off</small></span></li>
-        </ul>
-        <p class="promo-note">Mind Power 4 Teens Camp: enquire for more info</p>`,
-      cta: { label: 'View Programmes', href: 'coaching.html#programmes' },
+      info: `<p class="promo-line">Exclusive Mentorship Programme <span>R650 per month</span></p>
+        <p class="promo-line">Premium One-on-One Programme <span>R1400 per month</span></p>
+        <p class="promo-line">Speakerpreneur Programme <span>R3000 for 3 months</span></p>
+        <p class="promo-line">Blitz Session, one hour once-off <span>R500</span></p>
+        <p class="promo-line">Mind Power 4 Teens Camp <span>Enquire for more info</span></p>`,
+      link: { label: 'View the programmes', href: 'coaching.html#programmes' },
       whatsapp: "Hi Dr Gail, I'd like more information about the 2027 GGM Coaching Programmes."
     },
     {
-      theme: 'mentorship',
       image: 'assets/banner-mentorship-2027.jpg',
       alt: 'Dr Gail Motlhaudi-Banda in academic regalia',
-      kicker: '2027 · Group Mentorship',
-      title: 'Exclusive Mentorship',
+      eyebrow: 'Learn · Grow · Transform',
+      title: '2027 Exclusive Mentorship',
       script: 'Programme',
-      tagline: 'Learn • Grow • Transform',
-      body: `<p class="promo-lead">Weekly group mentorship to gain clarity, build a growth mindset and make intentional progress towards your goals.</p>
-        <div class="promo-price"><b>R650</b><span>per month</span></div>
-        <p class="promo-ribbon">Join before end of 2026 and pay <b>R600</b> for your first 6 months!</p>`,
-      cta: { label: 'Enquire Now', href: 'contact.html?type=group-mentorship' },
+      tagline: 'Weekly group mentorship sessions',
+      info: `<p class="promo-text">A group-based mentorship programme to help you gain clarity, develop a growth-oriented mindset and make intentional progress towards your goals.</p>
+        <p class="promo-price">R650 <span>per month</span></p>
+        <p class="promo-offer">Join before the end of 2026 and pay R600 for your first 6 months!</p>`,
+      link: { label: 'Enquire now', href: 'contact.html?type=group-mentorship' },
       whatsapp: "Hi Dr Gail, I'd like to join the 2027 Exclusive Mentorship Programme."
     },
     {
-      theme: 'speakerpreneur',
       image: 'assets/banner-speakerpreneur-2027.jpg',
       alt: 'Dr Gail Motlhaudi-Banda holding an SABC News microphone',
-      kicker: '2027 · Speaker Development',
-      title: 'Speakerpreneur',
+      eyebrow: 'Find Your Voice · Build Your Brand · Create Income',
+      title: '2027 Speakerpreneur',
       script: 'Programme',
-      tagline: 'Find Your Voice. Build Your Brand. Create Income.',
-      body: `<p class="promo-lead">Turn your knowledge, experience and expertise into a purposeful speaking brand and a sustainable income.</p>
-        <div class="promo-price"><b>R3,000</b><span>for 3 months<br>weekly sessions</span></div>`,
-      cta: { label: 'Step Into the Spotlight', href: 'contact.html?type=speakerpreneur' },
+      tagline: 'Weekly sessions',
+      info: `<p class="promo-text">For aspiring and emerging speakers who want to turn their knowledge, experience and expertise into a purposeful speaking brand and a sustainable income.</p>
+        <p class="promo-price">R3,000 <span>for 3 months</span></p>
+        <p class="promo-offer">Step into the spotlight and turn your expertise into income!</p>`,
+      link: { label: 'Enquire now', href: 'contact.html?type=speakerpreneur' },
       whatsapp: "Hi Dr Gail, I'd like to join the 2027 Speakerpreneur Programme."
     },
     {
-      theme: 'vision',
       image: 'assets/banner-vision-board-2027.jpg',
       alt: 'Dr Gail speaking with a microphone',
-      kicker: 'Bookings Open · 2027',
+      eyebrow: 'Bookings Open',
       title: 'Vision Board',
-      script: 'Sessions',
-      tagline: 'Plan • Focus • Act • Achieve',
-      body: `<p class="promo-lead">Turn your dreams into a clear plan for a purposeful and prosperous 2027.</p>
-        <div class="promo-chips"><span>Corporates</span><span>Social Groups</span><span>Book Clubs</span><span>Individuals</span></div>`,
-      cta: { label: 'Book a Session', href: 'contact.html?type=vision-board' },
+      script: 'Sessions for 2027',
+      tagline: 'Plan · Focus · Act · Achieve',
+      info: `<p class="promo-text">Turn your dreams into a clear plan for a purposeful and prosperous 2027.</p>
+        <p class="promo-text promo-for">For corporates, social groups, book clubs, individuals and more.</p>`,
+      link: { label: 'Book a session', href: 'contact.html?type=vision-board' },
       whatsapp: "Hi Dr Gail, I'd like to book a Vision Board Session for 2027."
     }
   ];
 
   const slideMarkup = (s, i) => `
-    <article class="promo-slide promo-${s.theme}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}: ${s.title} ${s.script}">
-      <div class="promo-photo"><img src="${s.image}" alt="${s.alt}"${i ? ' loading="lazy"' : ''}></div>
+    <article class="promo-slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}: ${s.title} ${s.script}">
+      <div class="promo-photo"><img src="${s.image}" alt="${s.alt}"></div>
       <div class="promo-content">
-        <span class="promo-kicker">${s.kicker}</span>
+        <p class="promo-eyebrow">${s.eyebrow}</p>
         <h2 class="promo-title">${s.title} <em>${s.script}</em></h2>
         <p class="promo-tagline">${s.tagline}</p>
-        ${s.body}
-        <div class="promo-buttons">
-          <a class="btn btn-primary" href="${s.cta.href}">${s.cta.label}</a>
-          <a class="btn promo-wa" href="${wa(s.whatsapp)}" target="_blank" rel="noopener">WhatsApp 062 949 9166</a>
-        </div>
+        ${s.info}
+        <p class="promo-contact"><a href="${s.link.href}">${s.link.label} ›</a> <span>or WhatsApp</span> <a href="${wa(s.whatsapp)}" target="_blank" rel="noopener">062 949 9166</a></p>
       </div>
     </article>`;
 
@@ -102,17 +94,15 @@
   const box = overlay.querySelector('.promo-box');
   const track = overlay.querySelector('.promo-track');
   const dots = [...overlay.querySelectorAll('.promo-dots button')];
-  let index = 0, timer = null, paused = false, lastFocus = null;
+  let index = 0, timer = null, lastFocus = null;
 
+  // Always keeps sliding on its own; clicking an arrow or dot just restarts the countdown.
   function go(i) {
     index = (i + slides.length) % slides.length;
     track.style.transform = `translateX(-${index * 100}%)`;
     dots.forEach((d, n) => d.classList.toggle('active', n === index));
-    restart();
-  }
-  function restart() {
     clearInterval(timer);
-    if (!paused) timer = setInterval(() => go(index + 1), SLIDE_EVERY_MS);
+    timer = setInterval(() => go(index + 1), SLIDE_EVERY_MS);
   }
   function open() {
     if (document.body.classList.contains('enquiry-modal-open')) return;
@@ -122,7 +112,6 @@
     requestAnimationFrame(() => overlay.classList.add('is-visible'));
     go(0);
     document.addEventListener('keydown', onKey);
-    overlay.querySelector('.promo-close').focus({ preventScroll: true });
   }
   function close() {
     clearInterval(timer);
@@ -144,11 +133,9 @@
   overlay.querySelector('.promo-close').addEventListener('click', close);
   dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
   overlay.addEventListener('click', e => {
-    if (e.target === overlay) close();                 // click on the blurred page
-    else if (e.target.closest('.promo-buttons a')) close(); // CTA hands over to form / WhatsApp
+    if (e.target === overlay) close();                  // click on the blurred page
+    else if (e.target.closest('.promo-contact a')) close(); // link hands over to form / WhatsApp
   });
-  box.addEventListener('mouseenter', () => { paused = true; restart(); });
-  box.addEventListener('mouseleave', () => { paused = false; restart(); });
 
   let touchX = null;
   box.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
