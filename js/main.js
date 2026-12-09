@@ -72,6 +72,7 @@
     ['teens-academy', 'Mind Power 4 Teens Academy'],
     ['teens-camp', 'Mind Power 4 Teens Camp'],
     ['speakerpreneur', 'Speakerpreneur Academy'],
+    ['vision-board', 'Vision Board Session'],
     ['workshop', 'Training or workshop'],
     ['speaking', 'Speaking engagement'],
     ['bulk', 'Bulk book order'],
