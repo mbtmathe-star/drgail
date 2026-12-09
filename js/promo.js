@@ -73,7 +73,7 @@
         <h2 class="promo-title">${s.title} <em>${s.script}</em></h2>
         <p class="promo-tagline">${s.tagline}</p>
         ${s.info}
-        <p class="promo-contact"><a href="${s.link.href}">${s.link.label} ›</a> <span>or WhatsApp</span> <a href="${wa(s.whatsapp)}" target="_blank" rel="noopener">062 949 9166</a></p>
+        <p class="promo-contact"><a class="promo-cta" href="${s.link.href}">${s.link.label}</a> <span>or WhatsApp</span> <a href="${wa(s.whatsapp)}" target="_blank" rel="noopener">062 949 9166</a></p>
       </div>
     </article>`;
 
@@ -111,8 +111,20 @@
     document.body.classList.add('promo-open');
     requestAnimationFrame(() => overlay.classList.add('is-visible'));
     go(0);
+    fit();
+    document.fonts?.ready.then(fit);
     document.addEventListener('keydown', onKey);
   }
+  // Shrink the whole banner (photo, text and button together) so all of it fits the screen.
+  function fit() {
+    box.style.setProperty('--promo-scale', 1);
+    const h = box.offsetHeight, w = box.offsetWidth;
+    const scale = Math.min(1, (window.innerHeight - 40) / h, (window.innerWidth - 24) / w);
+    box.style.setProperty('--promo-scale', scale.toFixed(3));
+  }
+  window.addEventListener('resize', () => { if (overlay.isConnected) fit(); });
+  overlay.querySelectorAll('img').forEach(img => img.addEventListener('load', () => overlay.isConnected && fit()));
+
   function close() {
     clearInterval(timer);
     try { sessionStorage.setItem(SEEN_KEY, '1'); } catch (_) {}
