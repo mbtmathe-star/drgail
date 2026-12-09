@@ -73,6 +73,6 @@ module.exports = async (req, res) => {
   const path = hashIndex === -1 ? redirect : redirect.slice(0, hashIndex);
   const fragment = hashIndex === -1 ? '' : redirect.slice(hashIndex);
   const separator = path.includes('?') ? '&' : '?';
-  res.writeHead(302, { Location: `/${path}${separator}status=${status}${fragment}` });
+  res.writeHead(302, { Location: `/${path.replace(/^index\.html/, '')}${separator}status=${status}${fragment}` });
   res.end();
 };

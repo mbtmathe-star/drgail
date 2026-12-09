@@ -1,12 +1,8 @@
-/* 2027 promotion pop-up: appears shortly after the homepage loads, blurs the
+/* 2027 promotion pop-up: appears shortly after every homepage load, blurs the
    page behind it and slides through one banner per promotion on its own. */
 (() => {
   const SHOW_AFTER_MS = 2500;   // delay before the banners appear
   const SLIDE_EVERY_MS = 3000;  // time each banner stays before sliding on
-  const SEEN_KEY = 'ggmPromo2027Closed';
-
-  try { if (sessionStorage.getItem(SEEN_KEY)) return; } catch (_) {}
-
   const wa = text => `https://wa.me/27629499166?text=${encodeURIComponent(text)}`;
 
   const NAME = 'Dr Gail Motlhaudi-Banda · Purpose &amp; Entrepreneurial Mindset Coach';
@@ -76,7 +72,7 @@
         <p class="promo-offer">Plan · Focus · Act · Achieve</p>`,
       link: { label: 'Book a session', href: 'contact.html?type=vision-board' },
       whatsapp: "Hi Dr Gail, I'd like to book a Vision Board Session for 2027.",
-      footer: 'Dr Gail · Purpose &amp; Entrepreneurial Mindset Coach · Visit www.drgail.co.za for bookings'
+      footer: `Dr Gail · Purpose &amp; Entrepreneurial Mindset Coach · Visit www.drgail.co.za for bookings · ${BANK}`
     }
   ];
 
@@ -145,7 +141,6 @@
 
   function close() {
     clearInterval(timer);
-    try { sessionStorage.setItem(SEEN_KEY, '1'); } catch (_) {}
     overlay.classList.remove('is-visible');
     document.body.classList.remove('promo-open');
     document.removeEventListener('keydown', onKey);
